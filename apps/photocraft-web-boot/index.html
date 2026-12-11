@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Youluno Pro Editor</title>
+  <link data-trunk rel="rust" data-bin="photocraft-web-boot" data-cargo-profile="wasm-release" data-wasm-opt="z" data-wasm-opt-params="--converge" data-weak-refs />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0e0e11; }
+    #photocraft_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #photocraft_loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0 16px; text-align: center; color: #b8b8b8; font: 14px system-ui, sans-serif; pointer-events: none; }
+    #photocraft_loading p { margin: 0 0 8px; max-width: 420px; line-height: 1.5; }
+    #photocraft_loading a { color: #ef4444; pointer-events: auto; }
+    #photocraft_stalled { color: #8c8c8c; visibility: hidden; animation: photocraft-stalled 0s 20s forwards; }
+    @keyframes photocraft-stalled { to { visibility: visible; } }
+    #photocraft_stopped { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0 16px; text-align: center; color: #e0e0e0; background: rgba(14, 14, 17, 0.94); font: 14px system-ui, sans-serif; pointer-events: auto; }
+    #photocraft_stopped[hidden] { display: none; }
+    #photocraft_stopped p { margin: 0 0 8px; max-width: 460px; line-height: 1.5; }
+    #photocraft_stopped a { color: #ef4444; }
+    #photocraft_stopped_detail { color: #b8b8b8; }
+  </style>
+  <noscript>
+    <style>#photocraft_loading > p { display: none; }</style>
+  </noscript>
+</head>
+<body>
+  <canvas id="photocraft_canvas"></canvas>
+  <div id="photocraft_loading">
+    <noscript>
+      <p>O Youluno Pro Editor precisa de JavaScript ativado. Ative o JavaScript e <a href="">recarregue</a>.</p>
+    </noscript>
+    <p>Carregando Youluno Pro Editor&hellip;</p>
+    <p id="photocraft_stalled">Está demorando mais que o normal. <a href="">Recarregue</a> para tentar novamente.</p>
+  </div>
+  <div id="photocraft_stopped" hidden role="alert">
+    <p><strong>O Youluno Pro Editor foi interrompido.</strong></p>
+    <p>Alterações não salvas nesta aba não podem ser recuperadas. <a href="">Recarregue</a> para abrir novamente.</p>
+    <p id="photocraft_stopped_detail"></p>
+  </div>
+</body>
+</html>
