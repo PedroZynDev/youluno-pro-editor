@@ -51,6 +51,9 @@ jobs:
         run: |
           mkdir -p _site
           cp -R target/web-package/photocraft-web-*/* _site/
+          if [ -d _site/snippets ] && [ ! -d _site/app/snippets ]; then
+            cp -R _site/snippets _site/app/snippets
+          fi
           touch _site/.nojekyll
 
       - name: Configure Pages
