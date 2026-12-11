@@ -1,0 +1,79 @@
+{
+  "schema": "craft-design-theme",
+  "schema_version": 1,
+  "id": "youluno.obsidian",
+  "name": "Youluno Obsidian",
+  "version": 1,
+  "variants": "both",
+  "contrast_intent": "standard",
+  "seeds": {
+    "accent": "#ef4444",
+    "neutral": "#111116",
+    "status": {
+      "bad": "#ef4444",
+      "good": "#22c55e",
+      "info": "#ef4444",
+      "warn": "#f59e0b"
+    }
+  },
+  "shape": null,
+  "light": {
+    "accent.soft": "#fee2e2",
+    "accent.solid": "#ef4444",
+    "accent.text": "#b91c1c",
+    "caption.close_hover": "#dc2626",
+    "caption.close_text": "#ffffff",
+    "line.border": "#d6d6d6",
+    "line.control_edge": "#bababa",
+    "line.divider": "#d6d6d6",
+    "line.knob_edge": "#282828",
+    "state.hover": "#e2e2e2",
+    "state.pressed": "#cecece",
+    "state.selected": "#fecaca",
+    "surface.background": "#e2e2e2",
+    "surface.canvas": "#d6d6d6",
+    "surface.panel": "#f0f0f0",
+    "surface.sunken": "#ffffff",
+    "text.faint": "#585858",
+    "text.muted": "#404040",
+    "text.normal": "#141414",
+    "text.on_accent": "#ffffff"
+  },
+  "dark": {
+    "accent.soft": "#3a181c",
+    "accent.solid": "#ef4444",
+    "accent.text": "#f87171",
+    "caption.close_hover": "#dc2626",
+    "caption.close_text": "#ffffff",
+    "line.border": "#22222a",
+    "line.control_edge": "#2e2e38",
+    "line.divider": "#1c1c24",
+    "line.grip": "#3f3f4a",
+    "line.knob_edge": "#18181f",
+    "state.hover": "#1e1e26",
+    "state.pressed": "#282832",
+    "state.selected": "#2d1619",
+    "status.bad.fg": "#ef4444",
+    "status.warn.fg": "#f59e0b",
+    "surface.background": "#09090b",
+    "surface.canvas": "#09090b",
+    "surface.chrome": "#0c0c0f",
+    "surface.panel": "#111116",
+    "surface.raised": "#18181f",
+    "surface.sunken": "#0c0c0f",
+    "text.faint": "#71717a",
+    "text.muted": "#a1a1aa",
+    "text.normal": "#f4f4f5",
+    "text.on_accent": "#ffffff"
+  },
+  "apps": {
+    "photocraft": {
+      "light": {
+        "overlay.cursor": "#ffffff"
+      },
+      "dark": {
+        "overlay.cursor": "#ffffff"
+      }
+    }
+  }
+}

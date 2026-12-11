@@ -263,10 +263,20 @@ fn suite_size(density: UiDensity) -> Size {
     }
 }
 
-/// PhotoCraft's theme in the dark mode when nobody chose one: Pro (Medium Gray).
-const DEFAULT_DARK: &str = "craft.artcraft";
+/// PhotoCraft's theme in the dark mode when nobody chose one: Youluno Obsidian (Pro Dark).
+const DEFAULT_DARK: &str = "craft.pro";
 /// PhotoCraft's theme in the light mode when nobody chose one: Pro (Light).
 const DEFAULT_LIGHT: &str = "craft.pro";
+
+/// Embedded Youluno Obsidian & Crimson theme definition for the Craft framework runtime.
+const YOULUNO_THEME_JSON: &[u8] = include_bytes!("youluno_theme.json");
+
+fn youluno_theme() -> Option<&'static Arc<craft::theme::ThemeDef>> {
+    static THEME_ONCE: std::sync::LazyLock<Option<Arc<craft::theme::ThemeDef>>> = std::sync::LazyLock::new(|| {
+        craft::theme::format::parse(YOULUNO_THEME_JSON).ok().map(|parsed| Arc::new(parsed.theme))
+    });
+    THEME_ONCE.as_ref()
+}
 
 /// What PhotoCraft shows for each suite field nobody has chosen: Pro (Medium Gray) in the dark
 /// mode, Pro in the light, and the dark mode, with the Creative component set.
@@ -416,6 +426,13 @@ impl Framework {
         let rtl = i18n::framework_i18n().from_code(lang).is_some_and(|l| i18n::framework_i18n().rtl(l));
         let root = match theme.library() {
             Some(def) => base_root().library_theme(Arc::clone(def)),
+            None if theme.is_dark() && matches!(theme.id().as_str(), "craft.pro" | "craft.artcraft") => {
+                if let Some(def) = youluno_theme() {
+                    base_root().library_theme(Arc::clone(def))
+                } else {
+                    base_root().theme(theme.id().clone())
+                }
+            }
             None => base_root().theme(theme.id().clone()),
         };
         let mut root = root
